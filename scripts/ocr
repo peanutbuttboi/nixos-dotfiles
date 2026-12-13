@@ -1,0 +1,134 @@
+#!/usr/bin/env bash
+#
+# ocr -- select a screen region (slurp), capture it (grim), and run OCR
+# (tesseract). Works on any wlroots-style compositor with screencopy
+# support, including niri.
+#
+# Result is always copied to the clipboard when wl-copy is available.
+#
+# Dependencies: grim, slurp, tesseract. Optional: wl-copy, notify-send,
+# ImageMagick (for 2x upscale, improves accuracy on small text).
+
+set -euo pipefail
+
+# Colors
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
+
+OCR_PIC_DIR="$HOME/pictures/screenshots/"
+
+usage() {
+    echo -e "${BLUE}Usage:${NC} $(basename $0) [-l LANG] [-o FILE] [-s] [-q] [-h]"
+    echo -e ""
+    echo -e "  ${BLUE}-l${NC} ${YELLOW}LANG${NC}    tesseract language(s), e.g. 'eng', 'eng+deu'"
+    echo -e "  ${BLUE}-o${NC} ${YELLOW}FILE${NC}    also write the OCR text to ${YELLOW}FILE${NC} ('-' = stdout only)"
+    echo -e "  ${BLUE}-s${NC}         additionally save the raw screenshot to ${YELLOW}FILE${NC} given with -o"
+    echo -e "             as ${YELLOW}FILE${NC}.png (or $OCR_PIC_DIR/ocr-TIMESTAMP.png if -o"
+    echo -e "             was not given)"
+    echo -e "  ${BLUE}-q${NC}         quiet: no notification, no stdout output"
+    echo -e "  ${BLUE}-h${NC}         show this help"
+}
+
+lang=""
+outfile=""
+save_shot=""
+quiet=""
+
+while getopts "l:o:sqh" opt; do
+	case "$opt" in
+	l) lang="$OPTARG" ;;
+	o) outfile="$OPTARG" ;;
+	s) save_shot=1 ;;
+	q) quiet=1 ;;
+	h) usage; exit 0 ;;
+	*) usage >&2; exit 1 ;;
+	esac
+done
+
+need() { command -v "$1" >/dev/null 2>&1 || { echo "ocr: missing dependency: $1" >&2; exit 1; }; }
+need grim
+need slurp
+need tesseract
+
+notify() {
+	# Best-effort desktop notification.
+	[ -n "$quiet" ] && return 0
+	command -v notify-send >/dev/null 2>&1 || return 0
+	notify-send -a ocr -e "$@"
+}
+
+die() { notify -u critical "OCR failed" "$1"; echo "ocr: $1" >&2; exit 1; }
+
+# --- 1. Pick a region -------------------------------------------------------
+# slurp exits non-zero (with output on stderr) when the user presses Esc /
+# right-clicks -- treat that as a silent cancel, not an error.
+geometry="$(slurp 2>/dev/null)" || exit 0
+[ -n "$geometry" ] || exit 0
+
+# --- 2. Capture the region --------------------------------------------------
+tmp="$(mktemp --suffix=.png)"
+trap 'rm -f "$tmp"' EXIT
+
+grim -g "$geometry" "$tmp" || die "screenshot failed"
+
+# Optional accuracy boost: 2x upscale + grayscale, only if ImageMagick is
+# installed. Falls back to the raw capture silently otherwise.
+if command -v magick >/dev/null 2>&1; then
+	magick "$tmp" -colorspace Gray -resize 200% "$tmp" 2>/dev/null || true
+elif command -v convert >/dev/null 2>&1; then
+	convert "$tmp" -colorspace Gray -resize 200% "$tmp" 2>/dev/null || true
+fi
+
+# --- 3. Run tesseract -------------------------------------------------------
+# Run tesseract: file input, plain text to stdout.
+tess_args=("$tmp" stdout)
+[ -n "$lang" ] || lang="${TESS_LANG:-}"
+[ -n "$lang" ] && tess_args=(-l "$lang" "${tess_args[@]}")
+
+text="$(tesseract "${tess_args[@]}" 2>/dev/null)" || die "tesseract failed"
+
+# Trim the trailing whitespace/page-break noise tesseract appends.
+text="$(printf '%s' "$text" | sed -e 's/[[:space:]]*$//' -e '/^\f$/d')"
+
+# --- 4. Output --------------------------------------------------------------
+if [ -z "$text" ]; then
+	notify "OCR" "No text recognized"
+	exit 2
+fi
+
+if command -v wl-copy >/dev/null 2>&1; then
+	printf '%s' "$text" | wl-copy
+fi
+
+if [ -n "$outfile" ]; then
+	if [ "$outfile" = "-" ]; then
+		[ -n "$quiet" ] || printf '%s\n' "$text"
+	else
+		printf '%s\n' "$text" >"$outfile"
+		[ -n "$quiet" ] || printf '%s\n' "$text"
+	fi
+elif [ -z "$quiet" ]; then
+	printf '%s\n' "$text"
+fi
+
+# --- 5. Optional screenshot / notification ----------------------------------
+chars=$(printf '%s' "$text" | wc -m)
+
+if [ -n "$save_shot" ]; then
+	if [ -n "$outfile" ] && [ "$outfile" != "-" ]; then
+		shot="${outfile%.*}.png"
+	else
+		mkdir -p "$OCR_PIC_DIR"
+		shot="$OCR_PIC_DIR/ocr-$(date +%Y%m%d-%H%M%S).png"
+	fi
+	cp "$tmp" "$shot" 2>/dev/null || grim -g "$geometry" "$shot"
+fi
+
+if [ -n "$save_shot" ] && [ -n "${shot:-}" ]; then
+	notify "OCR: $chars chars" "Copied to clipboard; screenshot: $shot"
+else
+	notify "OCR: $chars chars" "Copied to clipboard"
+fi

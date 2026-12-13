@@ -1,0 +1,8 @@
+{
+  "allow": [],
+  "deny": [],
+  "extraDangerous": [],
+  "extraPaths": [],
+  "safeTools": [],
+  "gateTools": []
+}

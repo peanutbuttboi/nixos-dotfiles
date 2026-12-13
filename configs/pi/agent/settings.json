@@ -1,0 +1,64 @@
+{
+  "collapseChangelog": true,
+  "defaultModel": "deepseek/deepseek-v4.1-flash",
+  "defaultProvider": "commandcode",
+  "defaultThinkingLevel": "max",
+  "defaultTools": [
+    "+codemode"
+  ],
+  "enableInstallTelemetry": false,
+  "enabledModels": [
+    "deepseek/deepseek-flash",
+    "commandcode/deepseek/deepseek-v4.1-flash",
+    "commandcode/z-ai/glm-5.3-flash",
+    "antigravity-acp/gemini-4-neon"
+  ],
+  "extensions": [
+    "-extensions/gondolin/index.ts",
+    "-extensions/bwrap-sandbox/index.ts",
+    "+extensions/permission-gate.ts",
+    "+extensions/ask-user-question.ts",
+    "/home/peanut/.local/share/opencode-console/cli/pi-extension.js",
+    "-extensions/searxng-web-tools.ts"
+  ],
+  "fullscreenExitOutput": "resume-hint",
+  "fullscreenWheelScrollLines": "auto",
+  "hideThinkingBlock": true,
+  "lastChangelogVersion": "1.10.0",
+  "packages": [
+    {
+      "extensions": [
+        "+extensions/index.ts"
+      ],
+      "source": "npm:pi-cc-extensions",
+      "themes": [
+        "+themes/cc-dark.json",
+        "+themes/cc-light.json"
+      ]
+    },
+    "npm:pi-antigravity-acp-provider",
+    "npm:donsetch"
+  ],
+  "quietStartup": "header",
+  "showHardwareCursor": false,
+  "terminal": {
+    "showTerminalProgress": false
+  },
+  "theme": "noctalia",
+  "themes": [
+    "+themes/noctalia.json"
+  ],
+  "tuiMode": "fullscreen",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-commandcode-provider\",\"scope\":\"user\"}": "0.8.0",
+    "{\"source\":\"npm:pi-cc-extensions\",\"scope\":\"user\"}": "1.0.26",
+    "{\"source\":\"npm:@estebanforge/pi-antigravity-bridge\",\"scope\":\"user\"}": "1.17.2"
+  },
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  },
+  "radiusIntroShown": true
+}

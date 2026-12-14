@@ -192,7 +192,9 @@
 
             rustingstrata-qwen() {
                 rustingstrata serve --model ~/models/llm/Qwen4-35B-A3B/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf \
-                --gpu --ctx 256000 --kv q8 --mmproj ~/models/llm/Qwen4-35B-A3B/mmproj-BF16.gguf --preserve-thinking --temp 1 --pretty
+                --mmproj ~/models/llm/Qwen4-35B-A3B/mmproj-BF16.gguf \
+                --gpu --kv q8 --ctx 262144 --max-tokens 65536 --chunk 2048 \
+                --temp 1 --top-p 0.95 --top-k 20 --min-p 0 --preserve-thinking --pretty
             }
 
             lumiverse() {

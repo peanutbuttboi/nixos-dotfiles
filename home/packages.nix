@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
     home.packages = with pkgs; [
@@ -13,24 +13,26 @@
         # cli tools
         wget
         curl
-        neovim
+        aria2
         fd
         ripgrep
         btop
-        fastfetch
-        rmpc
-        pi-coding-agent
-        herdr
+        dust
+        duf
         brightnessctl
         ddcutil
         playerctl
-        tree-sitter
+        fastfetch
         trash-cli
         wl-clipboard
+        rmpc
+        tree-sitter
+        neovim
+        inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.pi
+        herdr
 
         # ai
         # sillytavern
-        # (llama-cpp.override { cudaSupport = true; })
 
         # apps
         firefox
@@ -38,5 +40,6 @@
         faugus-launcher
         keepassxc
         luciole
+        imv
     ];
 }

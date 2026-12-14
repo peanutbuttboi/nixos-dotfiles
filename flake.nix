@@ -14,6 +14,9 @@
 
         # Track the cachix branch and keep umbriel's own locked nixpkgs so store paths hit noctalia.cachix.org.
         umbriel.url = "github:noctalia-dev/umbriel/cachix";
+
+        # Keep llm-agents' own locked nixpkgs so store paths hit cache.numtide.com.
+        llm-agents.url = "github:numtide/llm-agents.nix";
     };
 
     outputs = { self, nixpkgs, home-manager, ... } @ inputs: {

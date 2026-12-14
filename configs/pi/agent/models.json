@@ -40,7 +40,7 @@
           "id": "Qwen4-35B-A3B-UD-IQ4_XS",
           "name": "Qwen4 35B A3B",
           "input": ["text", "image"],
-          "contextWindow": 256000,
+          "contextWindow": 262144,
           "maxTokens": 65536,
           "reasoning": true,
           "thinkingLevelMap": {

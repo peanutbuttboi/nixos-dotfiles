@@ -59,7 +59,7 @@
     programs.nh = {
         enable = true;
         clean.enable = true;
-        clean.extraArgs = "--keep-since 4d --keep 3";
+        clean.extraArgs = "--keep-since 4d --keep 3 --keep-one";
         flake = "/home/peanut/nixos"; # sets NH_OS_FLAKE variable for you
     };
 
@@ -67,9 +67,13 @@
         experimental-features = [ "nix-command" "flakes" ];
         auto-optimise-store = true;
         trusted-users = [ "root" "@wheel" ];
-        extra-substituters = [ "https://noctalia.cachix.org" ];
+        extra-substituters = [
+            "https://noctalia.cachix.org"
+            "https://cache.numtide.com"
+        ];
         extra-trusted-public-keys = [
             "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+            "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
         ];
     };
     nixpkgs.config.allowUnfree = true;

@@ -46,6 +46,16 @@ in
         })
 
         (mkScript {
+            name = "comfy";
+            src = ../scripts/comfy;
+            runtimeInputs = with pkgs; [
+                coreutils
+                direnv
+                git
+            ];
+        })
+
+        (mkScript {
             name = "pib";
             src = ../scripts/pib;
             runtimeInputs = with pkgs; [

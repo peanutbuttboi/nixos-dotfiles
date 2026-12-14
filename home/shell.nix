@@ -1,6 +1,12 @@
 { lib, pkgs, ... }:
 
 {
+    programs.direnv = {
+        enable = true;
+        enableBashIntegration = true;
+        nix-direnv.enable = true;
+    };
+
     programs.eza = {
         enable = true;
         enableBashIntegration = true;
@@ -183,6 +189,11 @@
                     cmake --build build --target llama-app -j12
                 }
             fi
+
+            rustingstrata-qwen() {
+                rustingstrata serve --model ~/models/llm/Qwen4-35B-A3B/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf \
+                --gpu --ctx 256000 --kv q8 --mmproj ~/models/llm/Qwen4-35B-A3B/mmproj-BF16.gguf --preserve-thinking --temp 1 --pretty
+            }
 
             lumiverse() {
                 "$HOME/projects/Lumiverse/start.sh"

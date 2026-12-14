@@ -47,6 +47,15 @@
 
     zramSwap.enable = true;
 
+    services.openssh = {
+        enable = true;
+        openFirewall = true;
+        settings = {
+            PermitRootLogin = "no";
+            PasswordAuthentication = true;
+        };
+    };
+
     programs.nh = {
         enable = true;
         clean.enable = true;

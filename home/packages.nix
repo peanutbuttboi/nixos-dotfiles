@@ -29,6 +29,7 @@
         tree-sitter
         neovim
         inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.pi
+        inputs.mddog.packages.${pkgs.stdenv.hostPlatform.system}.default
         herdr
 
         # ai
@@ -37,6 +38,8 @@
         # apps
         firefox
         telegram-desktop
+        obs-studio
+        discord
         faugus-launcher
         keepassxc
         inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default

@@ -12,6 +12,11 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
+        mddog = {
+            url = "github:qu8n/mddog";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
         # Track the cachix branch and keep their own locked nixpkgs so store paths hit noctalia.cachix.org.
         umbriel.url = "github:noctalia-dev/umbriel/cachix";
         noctalia.url = "github:noctalia-dev/noctalia/cachix";

@@ -37,7 +37,7 @@
       "api": "openai-completions",
       "models": [
         {
-          "id": "Qwen4-35B-A3B-UD-IQ4_XS",
+          "id": "Qwen4-35B-A3B",
           "name": "Qwen4 35B A3B",
           "input": ["text", "image"],
           "contextWindow": 262144,

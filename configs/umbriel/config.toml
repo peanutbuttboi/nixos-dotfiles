@@ -151,6 +151,11 @@ match.app_id = "firefox$"
 match.title = "^Picture-in-Picture$"
 default_floating = true
 
+# Open the Firefox picture-in-picture player as floating.
+[[window_rule]]
+match.app_id = "UmbrielSharePicker$"
+default_floating = true
+
 # Open maximized.
 [[window_rule]]
 match.app_id = ["firefox$", "helium$", "spotify$", "discord$", "Emacs$", "photocraft$"]

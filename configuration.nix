@@ -21,8 +21,9 @@
     # Use latest kernel.
     boot.kernelPackages = pkgs.linuxPackages_latest;
 
-    # Define hostname.
+    # Define hostname and networking.
     networking.hostName = "bottle";
+    networking.firewall.enable = false;
 
     # Set time zone.
     time.timeZone = "Asia/Tehran";

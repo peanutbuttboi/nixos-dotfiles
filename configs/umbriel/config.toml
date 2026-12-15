@@ -59,6 +59,7 @@ close_buttons = false
 prefer_no_csd = true
 border_width = 0
 corner_radius = 10
+title_bar.mode = "off"
 
 [appearance.shadow]
 enabled = true
@@ -152,7 +153,7 @@ default_floating = true
 
 # Open maximized.
 [[window_rule]]
-match.app_id = ["firefox$", "helium$", "spotify$", "discord$", "Emacs$"]
+match.app_id = ["firefox$", "helium$", "spotify$", "discord$", "Emacs$", "photocraft$"]
 default_maximize = true
 
 # ==============================================================================
@@ -190,6 +191,7 @@ default_maximize = true
 
 # Overview and windows
 "Mod+Tab" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+Tab" = { action = "overview-toggle spread", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
 
 # Focus

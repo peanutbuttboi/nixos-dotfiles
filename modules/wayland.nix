@@ -1,7 +1,10 @@
 { config, pkgs, inputs, ... }:
 
 {
-    imports = [ inputs.umbriel.nixosModules.default ];
+    imports = [
+        inputs.umbriel.nixosModules.default
+        inputs.noctalia.nixosModules.default
+    ];
 
     # Necessary services.
     networking = { 

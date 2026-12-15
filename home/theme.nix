@@ -1,5 +1,18 @@
 { config, pkgs, ... }:
 
+let
+    uiFont = "DejaVu Sans";
+    monoFont = "JetBrainsMono Nerd Font";
+    uiFontSize = 10;
+
+    qtFonts = {
+        # Quotes are required so QSettings parses the comma-separated QFont string
+        # as a single string rather than a list. Using only family + point size
+        # keeps it compatible with both Qt 5 and Qt 6 weight scales.
+        general = "\"${uiFont},${toString uiFontSize}\"";
+        fixed = "\"${monoFont},${toString uiFontSize}\"";
+    };
+in
 {
     # GTK 3 & 4 (adw-gtk3 + Papirus-Dark, importing Noctalia's live noctalia.css)
     gtk = {
@@ -22,8 +35,8 @@
         };
 
         font = {
-            name = "DejaVu Sans";
-            size = 10;
+            name = uiFont;
+            size = uiFontSize;
         };
 
         gtk3 = {
@@ -44,6 +57,8 @@
         icon-theme = "Papirus-Dark";
         cursor-theme = "breeze_cursors";
         cursor-size = 24;
+        font-name = "${uiFont} ${toString uiFontSize}";
+        monospace-font-name = "${monoFont} ${toString uiFontSize}";
     };
 
     # Qt 5 & 6 via qt5ct/qt6ct (reading Noctalia's colors/noctalia.conf)
@@ -59,6 +74,7 @@
                 standard_dialogs = "xdgdesktopportal";
                 style = "Breeze";
             };
+            Fonts = qtFonts;
         };
 
         qt6ctSettings = {
@@ -69,8 +85,11 @@
                 standard_dialogs = "xdgdesktopportal";
                 style = "Breeze";
             };
+            Fonts = qtFonts;
         };
     };
+
+    home.sessionVariables.QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
 
     home.packages = with pkgs; [
         kdePackages.breeze

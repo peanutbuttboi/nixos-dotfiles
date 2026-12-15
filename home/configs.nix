@@ -15,6 +15,7 @@ in
         # Mutable (live-editable) config symlinks
         "nvim".source = link "nvim";
         "emacs".source = link "emacs";
+        "noctalia/config.toml".source = link "noctalia/config.toml";
         "umbriel/config.toml".source = link "umbriel/config.toml";
     };
 

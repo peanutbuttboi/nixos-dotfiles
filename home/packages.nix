@@ -32,14 +32,14 @@
         herdr
 
         # ai
-        # sillytavern
+        sillytavern
 
         # apps
         firefox
         telegram-desktop
         faugus-launcher
         keepassxc
-        luciole
+        inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
         imv
     ];
 }

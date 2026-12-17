@@ -20,6 +20,7 @@
         # Track the cachix branch and keep their own locked nixpkgs so store paths hit noctalia.cachix.org.
         umbriel.url = "github:noctalia-dev/umbriel/cachix";
         noctalia.url = "github:noctalia-dev/noctalia/cachix";
+        noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter/cachix";
         luciole.url = "github:noctalia-dev/luciole/cachix";
 
         # Keep llm-agents' own locked nixpkgs so store paths hit cache.numtide.com.

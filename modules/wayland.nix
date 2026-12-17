@@ -4,6 +4,7 @@
     imports = [
         inputs.umbriel.nixosModules.default
         inputs.noctalia.nixosModules.default
+        inputs.noctalia-greeter.nixosModules.default
     ];
 
     # Necessary services.
@@ -16,9 +17,14 @@
     services.upower.enable = true;
     services.power-profiles-daemon.enable = true;
     services.libinput.enable = true;
-    services.displayManager.ly = {
-        settings = { session_log = ".local/state/ly-session.log"; };
+    # services.displayManager.ly = {
+    #     settings = { session_log = ".local/state/ly-session.log"; };
+    #     enable = true;
+    # };
+    services.displayManager.noctalia-greeter = {
         enable = true;
+        passwordless-sync-users = [ "peanut" ];
+        settings.output.refresh_rate = 165;
     };
 
     # Compositor.
